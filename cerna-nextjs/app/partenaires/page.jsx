@@ -1,29 +1,22 @@
+'use client';
+
 import { PageHero, Eyebrow, CtaBand } from '@/components/Bits';
-
-export const metadata = { title: 'Partenaires — CERNA' };
-
-const tiers = [
-  { tag: 'ACADÉMIQUE', title: 'Universités & centres de recherche', text: 'Co-supervision d\u2019étudiants, accès aux données de terrain, projets de recherche conjoints.' },
-  { tag: 'INSTITUTIONNEL', title: 'Ministères & agences de santé publique', text: 'Traduction des résultats de recherche en recommandations et outils de décision.' },
-  { tag: 'INTERNATIONAL', title: 'Organisations et bailleurs', text: 'Financement de projets, renforcement de capacités, visibilité internationale des travaux.' },
-];
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function PartenairesPage() {
+  const { t } = useLanguage();
+  const p = t.partners;
+
   return (
     <>
-      <PageHero
-        eyebrow="Partenariats"
-        title="Construire l'impact avec des institutions engagées."
-        text="CERNA collabore avec des universités, des institutions publiques et des organisations internationales pour élargir la portée de ses recherches."
-      />
+      <PageHero eyebrow={p.eyebrow} title={p.title} text={p.lede} />
 
       <section>
         <div className="wrap">
           <div className="partners-row">
-            <div className="partner-cell">UNIVERSITÉ DE DSCHANG</div>
-            <div className="partner-cell">MINISTÈRE DE LA SANTÉ PUBLIQUE</div>
-            <div className="partner-cell">INSTITUTIONS RÉGIONALES</div>
-            <div className="partner-cell">PARTENAIRES INTERNATIONAUX</div>
+            {p.list.map((name) => (
+              <div className="partner-cell" key={name}>{name}</div>
+            ))}
           </div>
         </div>
       </section>
@@ -31,16 +24,16 @@ export default function PartenairesPage() {
       <section className="mission">
         <div className="wrap">
           <div className="section-head">
-            <Eyebrow>Types de partenariat</Eyebrow>
-            <h2>Trois façons de collaborer avec CERNA.</h2>
+            <Eyebrow>{p.typesEyebrow}</Eyebrow>
+            <h2>{p.typesTitle}</h2>
           </div>
           <ul className="mission-list" style={{ maxWidth: 760 }}>
-            {tiers.map((t) => (
-              <li key={t.tag}>
-                <span className="tag">{t.tag}</span>
+            {p.tiers.map((tier) => (
+              <li key={tier.tag}>
+                <span className="tag">{tier.tag}</span>
                 <div>
-                  <h4>{t.title}</h4>
-                  <p>{t.text}</p>
+                  <h4>{tier.title}</h4>
+                  <p>{tier.text}</p>
                 </div>
               </li>
             ))}
@@ -48,12 +41,7 @@ export default function PartenairesPage() {
         </div>
       </section>
 
-      <CtaBand
-        title="Envisagez-vous un partenariat avec CERNA ?"
-        text="Contactez-nous pour discuter d'une collaboration institutionnelle ou d'un projet financé."
-        ctaLabel="Nous contacter →"
-        ctaHref="/contact"
-      />
+      <CtaBand title={p.ctaTitle} text={p.ctaText} ctaLabel={p.ctaLabel} ctaHref="/contact" />
     </>
   );
 }

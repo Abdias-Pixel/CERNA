@@ -2,18 +2,20 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-const LINKS = [
-  { href: '/a-propos', label: 'À propos' },
-  { href: '/recherche', label: 'Recherche' },
-  { href: '/publications', label: 'Publications' },
-  { href: '/adhesion', label: 'Adhésion' },
-  { href: '/partenaires', label: 'Partenaires' },
-  { href: '/contact', label: 'Contact' },
-];
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Nav() {
   const pathname = usePathname();
+  const { lang, setLang, t } = useLanguage();
+
+  const links = [
+    { href: '/a-propos', label: t.nav.about },
+    { href: '/recherche', label: t.nav.research },
+    { href: '/publications', label: t.nav.publications },
+    { href: '/adhesion', label: t.nav.membership },
+    { href: '/partenaires', label: t.nav.partners },
+    { href: '/contact', label: t.nav.contact },
+  ];
 
   return (
     <header>
@@ -24,7 +26,7 @@ export default function Nav() {
           </Link>
 
           <div className="navlinks">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -37,10 +39,28 @@ export default function Nav() {
 
           <div className="nav-right">
             <div className="lang-toggle">
-              <span className="active">FR</span>/<span>EN</span>
+              <span
+                className={lang === 'fr' ? 'active' : ''}
+                onClick={() => setLang('fr')}
+                role="button"
+                tabIndex={0}
+                aria-label="Passer en français"
+              >
+                FR
+              </span>
+              /
+              <span
+                className={lang === 'en' ? 'active' : ''}
+                onClick={() => setLang('en')}
+                role="button"
+                tabIndex={0}
+                aria-label="Switch to English"
+              >
+                EN
+              </span>
             </div>
             <Link href="/adhesion" className="btn">
-              Devenir membre
+              {t.nav.cta}
             </Link>
           </div>
         </nav>

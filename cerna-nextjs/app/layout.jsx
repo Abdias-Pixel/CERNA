@@ -1,6 +1,7 @@
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { LanguageProvider } from '@/context/LanguageContext';
 
 export const metadata = {
   title: 'CERNA — Cameroon Epidemiological Research Network Association',
@@ -12,9 +13,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body>
-        <Nav />
-        {children}
-        <Footer />
+        <LanguageProvider>
+          <Nav />
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

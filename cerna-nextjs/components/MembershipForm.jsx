@@ -1,14 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function MembershipForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const { t } = useLanguage();
+  const f = t.membershipForm;
+
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [errorMsg, setErrorMsg] = useState('');
   const [values, setValues] = useState({
     name: '',
     email: '',
     affiliation: '',
-    status: 'Chercheur / Professionnel',
+    status: f.statuses[0],
     interest: '',
   });
 
@@ -16,21 +21,30 @@ export default function MembershipForm() {
     return (e) => setValues((v) => ({ ...v, [field]: e.target.value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    // Branché ici sur un endpoint API (ex: /api/adhesion) ou un service
-    // tiers (Airtable, Google Sheets) selon votre backend de préférence.
-    setSubmitted(true);
+    setStatus('sending');
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/adhesion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erreur');
+      setStatus('sent');
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg(err.message || f.errorGeneric);
+    }
   }
 
-  if (submitted) {
+  if (status === 'sent') {
     return (
       <div className="join-card" style={{ marginTop: 24 }}>
-        <h3>Candidature envoyée</h3>
-        <p>
-          Merci {values.name || ''} — votre demande a bien été reçue. Notre
-          équipe revient vers vous sous 5 jours ouvrés à {values.email || 'votre adresse'}.
-        </p>
+        <h3>{f.successTitle}</h3>
+        <p>{f.successText(values.name, values.email)}</p>
       </div>
     );
   }
@@ -39,36 +53,40 @@ export default function MembershipForm() {
     <form className="form-grid" onSubmit={handleSubmit} style={{ marginTop: 24 }}>
       <div className="form-two">
         <div className="form-row">
-          <label htmlFor="name">Nom complet</label>
-          <input id="name" required value={values.name} onChange={update('name')} placeholder="Votre nom" />
+          <label htmlFor="name">{f.name}</label>
+          <input id="name" required value={values.name} onChange={update('name')} placeholder={f.namePlaceholder} />
         </div>
         <div className="form-row">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">{f.email}</label>
           <input id="email" type="email" required value={values.email} onChange={update('email')} placeholder="vous@exemple.com" />
         </div>
       </div>
 
       <div className="form-row">
-        <label htmlFor="affiliation">Institution / affiliation</label>
-        <input id="affiliation" value={values.affiliation} onChange={update('affiliation')} placeholder="Université, hôpital, organisation..." />
+        <label htmlFor="affiliation">{f.affiliation}</label>
+        <input id="affiliation" value={values.affiliation} onChange={update('affiliation')} placeholder={f.affiliationPlaceholder} />
       </div>
 
       <div className="form-row">
-        <label htmlFor="status">Statut souhaité</label>
+        <label htmlFor="status">{f.status}</label>
         <select id="status" value={values.status} onChange={update('status')}>
-          <option>Chercheur / Professionnel</option>
-          <option>Étudiant en épidémiologie</option>
-          <option>Institution partenaire</option>
+          {f.statuses.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
         </select>
       </div>
 
       <div className="form-row">
-        <label htmlFor="interest">Domaine d'intérêt</label>
-        <textarea id="interest" rows={4} value={values.interest} onChange={update('interest')} placeholder="Décrivez brièvement votre intérêt de recherche..." />
+        <label htmlFor="interest">{f.interest}</label>
+        <textarea id="interest" rows={4} value={values.interest} onChange={update('interest')} placeholder={f.interestPlaceholder} />
       </div>
 
-      <button type="submit" className="btn btn-gold btn-block">
-        Envoyer ma candidature →
+      {status === 'error' && (
+        <p style={{ color: '#B3261E', fontSize: 13 }}>{errorMsg}</p>
+      )}
+
+      <button type="submit" className="btn btn-gold btn-block" disabled={status === 'sending'}>
+        {status === 'sending' ? f.sending : f.submit}
       </button>
     </form>
   );

@@ -1,34 +1,34 @@
+'use client';
+
 import { PageHero, Eyebrow } from '@/components/Bits';
 import ContactForm from '@/components/ContactForm';
-
-export const metadata = { title: 'Contact — CERNA' };
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactPage() {
+  const { t } = useLanguage();
+  const c = t.contact;
+
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="Une question, un projet de collaboration ?"
-        text="Écrivez-nous — l'équipe CERNA répond sous 3 à 5 jours ouvrés."
-      />
+      <PageHero eyebrow={c.eyebrow} title={c.title} text={c.lede} />
 
       <section className="mission">
         <div className="wrap mission-grid">
           <div>
             <div className="mission-num">→</div>
-            <Eyebrow>Coordonnées</Eyebrow>
+            <Eyebrow>{c.coordsEyebrow}</Eyebrow>
             <ul className="mission-list" style={{ marginTop: 12 }}>
               <li>
-                <span className="tag">EMAIL</span>
+                <span className="tag">{c.email}</span>
                 <div><h4>contact@cerna-cameroun.org</h4></div>
               </li>
               <li>
-                <span className="tag">LIEU</span>
-                <div><h4>Yaoundé, Cameroun</h4></div>
+                <span className="tag">{c.location}</span>
+                <div><h4>{c.locationValue}</h4></div>
               </li>
               <li>
-                <span className="tag">RÉSEAU</span>
-                <div><h4>LinkedIn — CERNA</h4></div>
+                <span className="tag">{c.network}</span>
+                <div><h4>{c.networkValue}</h4></div>
               </li>
             </ul>
           </div>

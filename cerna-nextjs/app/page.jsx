@@ -1,43 +1,38 @@
+'use client';
+
 import Link from 'next/link';
 import { Eyebrow, CtaBand } from '@/components/Bits';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Home() {
+  const { t } = useLanguage();
+  const h = t.home;
+
   return (
     <>
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <Eyebrow>Recherche · Preuve · Impact</Eyebrow>
+            <Eyebrow>{h.eyebrow}</Eyebrow>
             <h1>
-              Faire parler les <em>données</em> pour la santé publique au
-              Cameroun.
+              {h.titleA}<em>{h.titleEm}</em>{h.titleB}
             </h1>
-            <p>
-              CERNA relie chercheurs, institutions et décideurs autour d'une
-              épidémiologie rigoureuse — de l'observation de terrain à
-              l'impact mesurable sur les politiques de santé.
-            </p>
+            <p>{h.lede}</p>
             <div className="hero-ctas">
               <Link href="/adhesion" className="btn btn-gold">
-                Rejoindre le réseau →
+                {h.ctaJoin}
               </Link>
               <Link href="/recherche" className="btn btn-outline">
-                Explorer nos recherches
+                {h.ctaExplore}
               </Link>
             </div>
             <div className="hero-stats">
-              <div>
-                <span className="num">120+</span>
-                <span className="lbl">Chercheurs membres</span>
-              </div>
-              <div>
-                <span className="num">18</span>
-                <span className="lbl">Régions couvertes</span>
-              </div>
-              <div>
-                <span className="num">30+</span>
-                <span className="lbl">Publications & preprints</span>
-              </div>
+              {h.stats.map((s) => (
+                <div key={s.lbl}>
+                  <span className="num">{s.num}</span>
+                  <span className="lbl">{s.lbl}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -83,11 +78,9 @@ export default function Home() {
         <div className="strip-inner">
           {[...Array(2)].map((_, i) => (
             <span key={i} style={{ display: 'contents' }}>
-              <span>VIH/VHB & fibrose hépatique <span className="sep">·</span></span>
-              <span>paludisme <span className="sep">·</span></span>
-              <span>santé maternelle & prénatale <span className="sep">·</span></span>
-              <span>couverture vaccinale <span className="sep">·</span></span>
-              <span>surveillance épidémiologique <span className="sep">·</span></span>
+              {h.strip.map((s) => (
+                <span key={s}>{s} <span className="sep">·</span></span>
+              ))}
             </span>
           ))}
         </div>
@@ -97,36 +90,20 @@ export default function Home() {
         <div className="wrap mission-grid">
           <div>
             <div className="mission-num">01</div>
-            <Eyebrow>Notre mission</Eyebrow>
+            <Eyebrow>{h.missionEyebrow}</Eyebrow>
           </div>
           <div className="mission-text">
-            <p className="lede">
-              « CERNA existe pour transformer l'observation de terrain en
-              évidence scientifique solide — et l'évidence en décisions qui
-              protègent des vies. »
-            </p>
+            <p className="lede">{h.missionQuote}</p>
             <ul className="mission-list">
-              <li>
-                <span className="tag">RECHERCHE</span>
-                <div>
-                  <h4>Produire une science rigoureuse et contextualisée</h4>
-                  <p>Études conçues pour la réalité du terrain camerounais.</p>
-                </div>
-              </li>
-              <li>
-                <span className="tag">FORMATION</span>
-                <div>
-                  <h4>Renforcer les compétences des chercheurs émergents</h4>
-                  <p>Mentorat, ateliers méthodologiques et accompagnement à la publication.</p>
-                </div>
-              </li>
-              <li>
-                <span className="tag">PLAIDOYER</span>
-                <div>
-                  <h4>Porter la preuve jusqu'aux décideurs</h4>
-                  <p>Traduire les résultats en recommandations concrètes.</p>
-                </div>
-              </li>
+              {h.missionList.map((m) => (
+                <li key={m.tag}>
+                  <span className="tag">{m.tag}</span>
+                  <div>
+                    <h4>{m.title}</h4>
+                    <p>{m.text}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -135,32 +112,22 @@ export default function Home() {
       <section>
         <div className="wrap">
           <div className="section-head">
-            <Eyebrow>02 — Domaines de recherche</Eyebrow>
-            <h2>Quatre axes, une même exigence méthodologique.</h2>
+            <Eyebrow>{h.areasEyebrow}</Eyebrow>
+            <h2>{h.areasTitle}</h2>
           </div>
         </div>
         <div className="wrap">
           <div className="areas-grid">
-            <div className="area-card">
-              <h4>Maladies infectieuses</h4>
-              <p>VIH/VHB, fibrose hépatique, paludisme.</p>
-            </div>
-            <div className="area-card">
-              <h4>Santé maternelle & prénatale</h4>
-              <p>Accès aux soins et devenir périnatal.</p>
-            </div>
-            <div className="area-card">
-              <h4>Vaccination & couverture</h4>
-              <p>Hésitation vaccinale et stratégies d'amélioration.</p>
-            </div>
-            <div className="area-card">
-              <h4>Surveillance épidémiologique</h4>
-              <p>Systèmes de suivi et alerte précoce.</p>
-            </div>
+            {h.areas.map((a) => (
+              <div className="area-card" key={a.title}>
+                <h4>{a.title}</h4>
+                <p>{a.text}</p>
+              </div>
+            ))}
           </div>
           <div style={{ marginTop: 32 }}>
             <Link href="/recherche" className="btn btn-outline">
-              Voir tous nos domaines →
+              {h.areasMore}
             </Link>
           </div>
         </div>
@@ -169,30 +136,30 @@ export default function Home() {
       <section className="pubs">
         <div className="wrap">
           <div className="section-head">
-            <Eyebrow>03 — Publications récentes</Eyebrow>
-            <h2>Travaux récents du réseau.</h2>
+            <Eyebrow>{h.pubsEyebrow}</Eyebrow>
+            <h2>{h.pubsTitle}</h2>
           </div>
           <div className="pub-list">
             <Link href="/publications" className="pub-row">
               <span className="yr">2026</span>
               <div>
-                <h4>Fibrose hépatique chez les patients co-infectés VIH/VHB sous ARV : revue systématique</h4>
-                <div className="meta">Revue systématique · en préparation</div>
+                <h4>{h.pub1.title}</h4>
+                <div className="meta">{h.pub1.meta}</div>
               </div>
               <span className="arrow">→</span>
             </Link>
             <Link href="/publications" className="pub-row">
               <span className="yr">2025</span>
               <div>
-                <h4>Indices APRI et FIB-4 non invasifs dans l'évaluation de la fibrose hépatique</h4>
-                <div className="meta">Revue systématique · preprint</div>
+                <h4>{h.pub2.title}</h4>
+                <div className="meta">{h.pub2.meta}</div>
               </div>
               <span className="arrow">→</span>
             </Link>
           </div>
           <div style={{ marginTop: 32 }}>
             <Link href="/publications" className="btn btn-outline" style={{ borderColor: '#fff', color: '#fff' }}>
-              Toutes les publications →
+              {h.pubsMore}
             </Link>
           </div>
         </div>
@@ -201,24 +168,20 @@ export default function Home() {
       <section>
         <div className="wrap partners-intro">
           <div className="section-head">
-            <Eyebrow>04 — Partenaires & affiliations</Eyebrow>
-            <h2>Un réseau construit avec des institutions engagées.</h2>
+            <Eyebrow>{h.partnersEyebrow}</Eyebrow>
+            <h2>{h.partnersTitle}</h2>
           </div>
         </div>
         <div className="wrap">
           <div className="partners-row">
-            <div className="partner-cell">UNIVERSITÉ DE DSCHANG</div>
-            <div className="partner-cell">MINISTÈRE DE LA SANTÉ PUBLIQUE</div>
-            <div className="partner-cell">INSTITUTIONS RÉGIONALES</div>
-            <div className="partner-cell">PARTENAIRES INTERNATIONAUX</div>
+            {h.partners.map((p) => (
+              <div className="partner-cell" key={p}>{p}</div>
+            ))}
           </div>
         </div>
       </section>
 
-      <CtaBand
-        title="Rejoignez un réseau qui transforme la donnée en décision de santé publique."
-        text="Que vous soyez chercheur, étudiant ou institution, il y a une place pour vous dans CERNA."
-      />
+      <CtaBand title={h.ctaTitle} text={h.ctaText} />
     </>
   );
 }

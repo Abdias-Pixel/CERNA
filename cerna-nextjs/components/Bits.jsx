@@ -1,24 +1,28 @@
+'use client';
+
 import Link from 'next/link';
+import { useLanguage } from '@/context/LanguageContext';
 
 export function Eyebrow({ children, center = false }) {
   return <div className={`eyebrow${center ? ' center' : ''}`}>{children}</div>;
 }
 
 export function CtaBand({
-  eyebrow = 'Prêt à contribuer ?',
+  eyebrow,
   title,
   text,
-  ctaLabel = 'Devenir membre aujourd\u2019hui →',
+  ctaLabel,
   ctaHref = '/adhesion',
 }) {
+  const { t } = useLanguage();
   return (
     <section className="cta">
       <div className="wrap">
-        <Eyebrow center>{eyebrow}</Eyebrow>
+        <Eyebrow center>{eyebrow || t.ctaBandDefault}</Eyebrow>
         <h2>{title}</h2>
         <p>{text}</p>
         <Link href={ctaHref} className="btn btn-gold">
-          {ctaLabel}
+          {ctaLabel || t.home.ctaJoin}
         </Link>
       </div>
     </section>
